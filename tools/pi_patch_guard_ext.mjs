@@ -14,7 +14,8 @@ export default function (pi) {
     const newContent = event.input?.content;
     if (!targetPath || typeof newContent !== 'string') return;
 
-    if (ELISION_RE.test(newContent)) {
+    const isDocFile = /\.(md|txt|rst)$/i.test(targetPath);
+    if (!isDocFile && ELISION_RE.test(newContent)) {
       return {
         block: true,
         reason: `pi_patch_guard: Blocked write to ${targetPath} — lazy elision comment detected. Use surgical edit instead of eliding code.`,
